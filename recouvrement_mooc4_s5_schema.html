@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Récupérer le véhicule en un schéma — MOOC 4 Procédures collectives</title>
+<style>
+:root{--prune:#8C1E70;--prune-fonce:#5E1349;--prune-clair:#F4E6EE;--accent:#C77BAA;
+ --vert:#283C28;--gris:#3C3C3C;--gris-moyen:#8A7A85;--filet:#E8DCE5;--creme:#FAF6F8;
+ --ok:#2F7A4F;--ko:#B23B3B;--amb:#B5852A;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--gris);font-family:"Nunito","Segoe UI",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.62}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px 60px}
+header.bandeau{background:var(--prune-fonce);color:#fff;padding:18px 0;border-bottom:4px solid var(--accent)}
+header.bandeau .wrap{padding-bottom:0}
+.chapitre{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#EAD3E3}
+.chapitre span{color:var(--accent);margin:0 6px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.25;margin:8px 0 4px;color:#fff}
+.sous{color:#EAD3E3;font-size:14.5px;margin:0}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:20px;color:var(--prune-fonce);margin:34px 0 0;padding-bottom:8px;border-bottom:2px solid var(--filet)}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:15px;color:var(--vert);margin:20px 0 8px;letter-spacing:.02em}
+.carte{background:#fff;border:1px solid var(--filet);border-radius:10px;padding:20px 22px;margin:18px 0;box-shadow:0 1px 2px rgba(94,19,73,.05)}
+.enc{background:var(--prune-clair);border-left:5px solid var(--prune);padding:14px 18px;border-radius:0 8px 8px 0;margin:18px 0;font-size:15.2px}
+.enc .t{display:block;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;font-weight:800;color:var(--prune-fonce);margin-bottom:6px}
+.enc.al{background:#FBF4F4;border-left-color:var(--ko)}.enc.al .t{color:var(--ko)}
+.enc.ci{background:#FCF8F0;border-left-color:var(--amb)}.enc.ci .t{color:#8A6418}
+.enc.okb{background:#F1F8F3;border-left-color:var(--ok)}.enc.okb .t{color:var(--ok)}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.tri>div,.duo>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:14px 15px;font-size:14.5px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.tri .h,.duo .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13.5px;text-transform:uppercase;letter-spacing:.05em}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.8px;background:#fff}
+th,td{border:1px solid var(--filet);padding:9px 12px;text-align:left;vertical-align:top}
+thead th{background:var(--prune-clair);color:var(--prune-fonce);font-size:13.5px}
+td.n{text-align:right;white-space:nowrap}
+b,strong{color:var(--vert)}
+button{font-family:inherit}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--prune);color:#fff;border:0;border-radius:8px;padding:11px 20px;font-weight:700;font-size:15px;cursor:pointer}
+.btn:hover{background:var(--prune-fonce)}
+.btn.sec{background:#fff;color:var(--prune);border:2px solid var(--prune)}
+.btn:disabled{background:#B9A9B4;cursor:default}
+.btn.valide{background:var(--ok)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 6px}
+.score{font-weight:800;color:var(--prune-fonce);font-size:17px}
+.fige{pointer-events:none}
+.mail{background:#fff;border:1px solid var(--filet);border-radius:8px;font-size:14.8px;margin:12px 0}
+.mail .tete{background:var(--prune-clair);padding:8px 14px;border-radius:8px 8px 0 0;font-size:13.5px;color:var(--prune-fonce)}
+.mail .corps{padding:12px 16px}
+textarea{width:100%;min-height:90px;font-family:inherit;font-size:15px;padding:10px 12px;border:1.5px solid var(--filet);border-radius:8px}
+textarea:disabled{background:#F7F2F5}
+.modele{display:none}
+.modele.vu{display:block}
+.coche label{display:block;padding:4px 0;cursor:pointer}
+footer{text-align:center;font-size:12.5px;color:var(--gris-moyen);padding:26px 18px 12px;border-top:1px solid var(--filet);margin-top:44px}
+@media(max-width:640px){.duo,.tri{grid-template-columns:1fr}h1{font-size:22px}}
+
+.flux{display:flex;flex-direction:column;align-items:center;gap:0;margin:18px 0}
+.flux .b{background:#fff;border:1.5px solid var(--filet);border-radius:10px;padding:12px 16px;width:100%;max-width:640px;font-size:14.6px}
+.flux .b.q{background:#FCF8F0;border-color:#E8D3A6}
+.flux .b.a{background:var(--prune-clair);border-color:#E2C3D7}
+.flux .b.r{background:#FBF4F4;border-color:#E7C2C2}
+.flux .b .h{font-weight:800;color:var(--prune-fonce);font-size:13.5px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.flux .f{color:var(--accent);font-size:20px;line-height:1;padding:4px 0}
+.branches{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;max-width:640px}
+.lbl{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.lbl.oui{color:var(--ok)}.lbl.non{color:var(--ko)}
+.ref{font-size:12.5px;color:var(--gris-moyen);margin-top:4px}
+dl.lex{margin:0}dl.lex dt{font-weight:800;color:var(--prune-fonce);margin-top:14px}dl.lex dd{margin:2px 0 0 0}
+@media(max-width:640px){.branches{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header class="bandeau"><div class="wrap">
+ <div class="chapitre">MOOC 4 · Procédures collectives <span>/</span> Séquence 5</div><h1>Récupérer le véhicule en un schéma</h1><p class="sous">Contrat en cours, revendication ou restitution</p>
+</div></header>
+<div class="wrap">
+<h2><span class="num">1 ·</span>Le véhicule d'un client en procédure</h2><div class="flux"><div class="b q"><div class="h">1. Le contrat était-il en cours au jour du jugement ?</div>Conclu avant le jugement et non résilié à cette date. <span class="lbl oui">Oui</span> → mise en demeure de l'administrateur (du liquidateur en LJ) de dire s'il le poursuit, par lettre recommandée visant l'article L. 622-13.<div class="ref">C. com., art. L. 622-13 et L. 641-11-1</div></div><div class="f">▼</div><div class="branches"><div><div class="lbl oui">Contrat poursuivi</div><div class="b "><div class="h">Le client garde le véhicule</div>Les loyers nés après le jugement se paient <b>à l'échéance</b>. Un impayé : résiliation de plein droit — on repasse à droite.<div class="ref">C. com., art. L. 622-13, III, 2°</div></div></div><div><div class="lbl non">Non poursuivi, sans réponse dans le mois, ou déjà résilié</div><div class="b "><div class="h">On récupère le véhicule</div>Sans attendre la liquidation. Et l'on déclare dans le mois l'indemnité de résiliation.<div class="ref">C. com., art. R. 622-21</div></div></div></div><div class="f">▼</div><div class="b q"><div class="h">2. Le contrat a-t-il été publié ?</div>Vérifier que la publicité est régulière et à jour au jour du jugement (extrait du registre).</div><div class="f">▼</div><div class="branches"><div><div class="lbl non">Non publié</div><div class="b r"><div class="h">Revendication</div><b>Trois mois</b> à compter de la publication au BODACC. Hors délai : le véhicule reste dans l'actif.<div class="ref">C. com., art. L. 624-9</div></div><div class="f">▼</div><div class="b "><div class="h">Sans accord dans le mois</div>Saisir le juge-commissaire dans le <b>mois</b> suivant, à peine de forclusion.<div class="ref">C. com., art. R. 624-13</div></div></div><div><div class="lbl oui">Publié</div><div class="b a"><div class="h">Demande de restitution</div><b>Dispense de revendiquer</b> : on demande la restitution, sans délai de trois mois, tant que la procédure n'est pas clôturée. Refus ou silence : juge-commissaire.<div class="ref">C. com., art. L. 624-10 ; R. 624-14</div></div></div></div><div class="f">▼</div><div class="b "><div class="h">À qui écrire</div>Sauvegarde ou RJ : à l'administrateur, copie au mandataire (sans administrateur : au débiteur). LJ : au liquidateur. Par lettre recommandée avec accusé de réception.</div><div class="f">▼</div><div class="b a"><div class="h">Accord obtenu</div>Enlever et vendre vite : chaque jour coûte du gardiennage. Mettre à jour le statut du bien dans l'outil.</div></div><div class="enc ci"><span class="t">Deux idées fausses</span>« On ne récupère le véhicule qu'en liquidation » : le délai de trois mois court dès le jugement d'ouverture. « La réponse sur le contrat vaut accord » : non, la revendication ou la restitution se demande de façon explicite et distincte.</div><div class="enc"><span class="t">Véhicule introuvable ?</span>PV de détournement et plainte pour abus de confiance — procédure collective ou non (séquence 6).</div>
+<footer>TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A</footer>
+</div>
+</body></html>
